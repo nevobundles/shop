@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DataMart GH — Cheap Data Bundles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{font-family:'DM Sans',sans-serif;background:#0d1117;color:#fff;min-height:100vh;}
+
+    /* ── NAV ── */
+    header{background:#111827;border-bottom:1px solid #1f2937;padding:0 1.5rem;position:sticky;top:0;z-index:200;}
+    .nav{max-width:820px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px;}
+    .logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.25rem;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px;cursor:pointer;}
+    .logo-icon{width:30px;height:30px;background:#f59e0b;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:0.95rem;}
+    .nav-menu{display:flex;gap:0.25rem;align-items:center;}
+    .nav-btn{background:none;border:none;color:#9ca3af;font-size:0.83rem;font-family:'DM Sans',sans-serif;padding:0.4rem 0.75rem;border-radius:6px;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:5px;}
+    .nav-btn:hover{color:#fff;background:#1f2937;}
+    .nav-btn.active{color:#fff;background:#1f2937;}
+    .nav-btn .dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+    .btn-deposit{background:#10b981;color:#fff !important;padding:0.4rem 1rem;border-radius:6px;font-weight:600;font-size:0.83rem;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+    .btn-deposit:hover{background:#059669;}
+
+    /* ── PAGES ── */
+    .page{display:none;}
+    .page.active{display:block;}
+
+    /* ── HOME PAGE ── */
+    .home-hero{background:linear-gradient(160deg,#111827 0%,#0d1117 100%);padding:3.5rem 1.5rem 2.5rem;text-align:center;border-bottom:1px solid #1f2937;}
+    .home-hero-inner{max-width:600px;margin:0 auto;}
+    .hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);color:#fbbf24;font-size:0.75rem;font-weight:600;padding:0.3rem 0.9rem;border-radius:100px;margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:0.05em;}
+    .home-hero h1{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;line-height:1.15;margin-bottom:0.9rem;}
+    .home-hero h1 span{color:#f59e0b;}
+    .home-hero p{color:#9ca3af;font-size:0.95rem;line-height:1.65;max-width:460px;margin:0 auto 2rem;}
+    .hero-cta{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;}
+    .cta-btn{padding:0.7rem 1.5rem;border-radius:8px;font-weight:700;font-size:0.9rem;cursor:pointer;font-family:'Syne',sans-serif;transition:all 0.2s;border:none;}
+    .cta-primary{background:#f59e0b;color:#000;}
+    .cta-primary:hover{background:#fbbf24;}
+    .cta-secondary{background:#1f2937;color:#fff;border:1px solid #374151;}
+    .cta-secondary:hover{background:#374151;}
+
+    .home-stats{display:flex;justify-content:center;gap:3rem;padding:2rem 1.5rem;border-bottom:1px solid #1f2937;flex-wrap:wrap;}
+    .stat-box{text-align:center;}
+    .stat-num{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;color:#fff;}
+    .stat-lbl{font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.05em;margin-top:2px;}
+
+    .home-networks{max-width:820px;margin:0 auto;padding:2.5rem 1.5rem;}
+    .section-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;margin-bottom:1.25rem;}
+    .net-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;}
+    .net-card{border-radius:14px;padding:1.25rem;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;display:flex;align-items:center;gap:12px;}
+    .net-card:hover{transform:translateY(-3px);}
+    .net-card.mtn-bg{background:#f59e0b;}
+    .net-card.mtn-bg:hover{box-shadow:0 8px 24px rgba(245,158,11,0.4);}
+    .net-card.tel-bg{background:#3b82f6;}
+    .net-card.tel-bg:hover{box-shadow:0 8px 24px rgba(59,130,246,0.4);}
+    .net-card.at-bg{background:#ef4444;}
+    .net-card.at-bg:hover{box-shadow:0 8px 24px rgba(239,68,68,0.4);}
+    .net-logo{width:44px;height:44px;border-radius:50%;background:#000;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.6rem;flex-shrink:0;}
+    .net-logo.mtn-l{color:#f59e0b;}
+    .net-logo.tel-l{color:#3b82f6;}
+    .net-logo.at-l{color:#ef4444;}
+    .net-info h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:#000;}
+    .net-card.tel-bg .net-info h3,.net-card.at-bg .net-info h3{color:#fff;}
+    .net-info p{font-size:0.75rem;color:rgba(0,0,0,0.55);margin-top:2px;}
+    .net-card.tel-bg .net-info p,.net-card.at-bg .net-info p{color:rgba(255,255,255,0.65);}
+    .net-arrow{margin-left:auto;font-size:1rem;color:rgba(0,0,0,0.4);}
+    .net-card.tel-bg .net-arrow,.net-card.at-bg .net-arrow{color:rgba(255,255,255,0.5);}
+
+    .home-features{background:#111827;border-top:1px solid #1f2937;border-bottom:1px solid #1f2937;padding:2.5rem 1.5rem;}
+    .feat-grid{max-width:820px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.25rem;}
+    .feat{background:#0d1117;border:1px solid #1f2937;border-radius:12px;padding:1.1rem;}
+    .feat-icon{font-size:1.5rem;margin-bottom:0.6rem;}
+    .feat h4{font-family:'Syne',sans-serif;font-size:0.9rem;font-weight:700;margin-bottom:0.3rem;}
+    .feat p{font-size:0.78rem;color:#6b7280;line-height:1.5;}
+
+    /* ── BUNDLE PAGES ── */
+    .bundle-page-header{padding:1.25rem 1.5rem;border-bottom:1px solid #1f2937;}
+    .bph-inner{max-width:820px;margin:0 auto;}
+    .bph-band{border-radius:12px;padding:0.85rem 1.1rem;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+    .bph-band.mtn-bg{background:#f59e0b;}
+    .bph-band.tel-bg{background:#3b82f6;}
+    .bph-band.at-bg{background:#ef4444;}
+    .bph-logo{width:40px;height:40px;border-radius:50%;background:#000;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.6rem;flex-shrink:0;}
+    .bph-logo.mtn-l{color:#f59e0b;}
+    .bph-logo.tel-l{color:#3b82f6;}
+    .bph-logo.at-l{color:#ef4444;}
+    .bph-text h2{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:#000;}
+    .bph-band.tel-bg .bph-text h2,.bph-band.at-bg .bph-text h2{color:#fff;}
+    .bph-text p{font-size:0.72rem;color:rgba(0,0,0,0.5);}
+    .bph-band.tel-bg .bph-text p,.bph-band.at-bg .bph-text p{color:rgba(255,255,255,0.6);}
+    .bph-tags{display:flex;gap:0.45rem;flex-wrap:wrap;margin-left:auto;}
+    .tag{background:rgba(0,0,0,0.12);color:#000;border-radius:100px;padding:0.22rem 0.65rem;font-size:0.72rem;font-weight:500;}
+    .bph-band.tel-bg .tag,.bph-band.at-bg .tag{background:rgba(255,255,255,0.2);color:#fff;}
+
+    .status-bar{max-width:820px;margin:1rem auto 0;padding:0 1.5rem;}
+    .notice{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:0.8rem 1rem;margin-bottom:0.6rem;font-size:0.8rem;}
+    .notice.amber{border-left:3px solid #f59e0b;}
+    .notice.green{border-left:3px solid #10b981;}
+    .n-title{font-weight:600;color:#fff;margin-bottom:0.15rem;}
+    .n-body{color:#9ca3af;line-height:1.5;}
+    .n-meta{color:#4b5563;font-size:0.73rem;margin-top:0.3rem;}
+    .n-meta .g{color:#34d399;}
+
+    .wrap{max-width:820px;margin:0 auto;padding:1.75rem 1.5rem;}
+
+    /* ── BUNDLE GRID ── */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:0.9rem;}
+    .card{border-radius:14px;padding:1rem;cursor:pointer;transition:transform 0.15s,box-shadow 0.15s;}
+    .card:hover{transform:translateY(-3px);}
+    .card.mtn-c{background:#f59e0b;}
+    .card.mtn-c:hover{box-shadow:0 8px 28px rgba(245,158,11,0.35);}
+    .card.tel-c{background:#3b82f6;}
+    .card.tel-c:hover{box-shadow:0 8px 28px rgba(59,130,246,0.35);}
+    .card.at-c{background:#ef4444;}
+    .card.at-c:hover{box-shadow:0 8px 28px rgba(239,68,68,0.35);}
+    .c-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.65rem;}
+    .net-badge{width:32px;height:32px;border-radius:50%;background:#000;border:2px solid #333;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:0.55rem;}
+    .net-badge.mtn-b{color:#f59e0b;}
+    .net-badge.tel-b{color:#3b82f6;}
+    .net-badge.at-b{color:#ef4444;}
+    .exp-btn{width:26px;height:26px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.65rem;background:rgba(0,0,0,0.15);color:#000;}
+    .card.tel-c .exp-btn,.card.at-c .exp-btn{background:rgba(255,255,255,0.2);color:#fff;}
+    .c-size{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:#000;line-height:1;}
+    .card.tel-c .c-size,.card.at-c .c-size{color:#fff;}
+    .c-lbl{font-size:0.72rem;color:#78350f;margin-bottom:0.65rem;}
+    .card.tel-c .c-lbl{color:#bfdbfe;}
+    .card.at-c .c-lbl{color:#fecaca;}
+    .c-bot{display:flex;align-items:center;justify-content:space-between;}
+    .c-price{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;color:#000;}
+    .card.tel-c .c-price,.card.at-c .c-price{color:#fff;}
+    .c-validity{font-size:0.7rem;background:rgba(0,0,0,0.12);color:#000;padding:0.16rem 0.5rem;border-radius:100px;font-weight:500;}
+    .card.tel-c .c-validity,.card.at-c .c-validity{background:rgba(255,255,255,0.2);color:#fff;}
+
+    /* ── DEPOSIT PAGE ── */
+    .deposit-wrap{max-width:820px;margin:0 auto;padding:2rem 1.5rem;}
+    .deposit-header{margin-bottom:1.75rem;}
+    .deposit-header h2{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;margin-bottom:0.35rem;}
+    .deposit-header p{color:#9ca3af;font-size:0.88rem;}
+
+    .dep-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;}
+    @media(max-width:560px){.dep-grid{grid-template-columns:1fr;}}
+
+    .dep-card{background:#111827;border:1px solid #1f2937;border-radius:14px;padding:1.25rem;}
+    .dep-card h3{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:0.25rem;display:flex;align-items:center;gap:8px;}
+    .dep-card p{font-size:0.8rem;color:#6b7280;margin-bottom:1.1rem;line-height:1.5;}
+
+    .field{margin-bottom:1rem;}
+    .field label{display:block;font-size:0.78rem;color:#9ca3af;margin-bottom:0.35rem;font-weight:500;}
+    .field input,.field select{width:100%;background:#0d1117;border:1px solid #1f2937;border-radius:8px;padding:0.65rem 0.9rem;color:#fff;font-size:0.9rem;font-family:'DM Sans',sans-serif;outline:none;transition:border-color 0.2s;appearance:none;}
+    .field input:focus,.field select:focus{border-color:#f59e0b;}
+    .field select option{background:#0d1117;}
+
+    .amt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;margin-bottom:1rem;}
+    .amt-btn{background:#0d1117;border:1px solid #1f2937;color:#d1d5db;padding:0.5rem;border-radius:8px;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:center;transition:all 0.2s;font-family:'DM Sans',sans-serif;}
+    .amt-btn:hover,.amt-btn.picked{background:#f59e0b;border-color:#f59e0b;color:#000;}
+
+    .dep-btn{width:100%;background:#10b981;color:#fff;border:none;padding:0.78rem;border-radius:9px;font-size:0.93rem;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;transition:background 0.2s;}
+    .dep-btn:hover{background:#059669;}
+
+    .dep-info-box{background:#0d1117;border:1px solid #1f2937;border-radius:10px;padding:1rem;margin-top:1.25rem;}
+    .dep-info-box h4{font-size:0.82rem;font-weight:600;color:#fff;margin-bottom:0.6rem;}
+    .dep-step{display:flex;align-items:flex-start;gap:10px;margin-bottom:0.55rem;}
+    .dep-step-num{width:20px;height:20px;border-radius:50%;background:#1f2937;color:#f59e0b;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+    .dep-step p{font-size:0.78rem;color:#9ca3af;line-height:1.5;}
+
+    .wallet-card{background:linear-gradient(135deg,#1a3a2a,#0d2018);border:1px solid #1f4030;border-radius:14px;padding:1.5rem;grid-column:1/-1;}
+    .wallet-lbl{font-size:0.75rem;color:#6b7280;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.35rem;}
+    .wallet-bal{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:#10b981;}
+    .wallet-sub{font-size:0.78rem;color:#4b5563;margin-top:4px;}
+
+    /* ── MODALS ── */
+    .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:300;align-items:center;justify-content:center;padding:1rem;}
+    .overlay.open{display:flex;}
+    .modal{background:#111827;border:1px solid #1f2937;border-radius:18px;padding:1.75rem;width:100%;max-width:400px;position:relative;max-height:90vh;overflow-y:auto;}
+    .m-head{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;}
+    .m-icon{width:46px;height:46px;background:#f59e0b;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:0.85rem;color:#000;flex-shrink:0;}
+    .m-icon.b{background:#3b82f6;color:#fff;}
+    .m-icon.r{background:#ef4444;color:#fff;}
+    .m-icon.g{background:#10b981;color:#fff;}
+    .m-info h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;}
+    .m-info p{font-size:0.78rem;color:#6b7280;}
+    .close-btn{position:absolute;top:1rem;right:1rem;background:#1f2937;border:none;color:#9ca3af;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;}
+    .close-btn:hover{background:#374151;color:#fff;}
+    .summary{background:#0d1117;border:1px solid #1f2937;border-radius:10px;padding:0.85rem 1rem;margin:0.9rem 0;}
+    .s-row{display:flex;justify-content:space-between;font-size:0.81rem;padding:0.2rem 0;color:#6b7280;}
+    .s-row span:last-child{color:#d1d5db;}
+    .s-row.tot{border-top:1px solid #1f2937;margin-top:0.5rem;padding-top:0.65rem;font-size:0.95rem;font-weight:700;color:#fff;}
+    .s-row.tot span:last-child{color:#f59e0b;font-family:'Syne',sans-serif;font-size:1rem;}
+    .btn-pay{width:100%;background:#f59e0b;color:#000;border:none;padding:0.78rem;border-radius:9px;font-size:0.93rem;font-weight:700;font-family:'Syne',sans-serif;cursor:pointer;transition:opacity 0.2s;}
+    .btn-pay:hover{opacity:0.9;}
+    .m-note{text-align:center;font-size:0.71rem;color:#4b5563;margin-top:0.55rem;}
+
+    /* ── FOOTER ── */
+    footer{background:#111827;border-top:1px solid #1f2937;text-align:center;padding:1.5rem;color:#4b5563;font-size:0.78rem;margin-top:2rem;}
+    footer strong{color:#f59e0b;}
+
+    @media(max-width:480px){
+      .grid{grid-template-columns:1fr 1fr;gap:0.7rem;}
+      .c-size{font-size:1.6rem;}
+      .nav-btn span.label{display:none;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <nav class="nav">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon">📶</div> DataMart GH
+    </a>
+    <div class="nav-menu">
+      <button class="nav-btn active" id="nav-home" onclick="showPage('home')">🏠 <span class="label">Home</span></button>
+      <button class="nav-btn" id="nav-mtn" onclick="showPage('mtn')"><span class="dot" style="background:#f59e0b"></span> MTN</button>
+      <button class="nav-btn" id="nav-at" onclick="showPage('at')"><span class="dot" style="background:#ef4444"></span> AT</button>
+      <button class="nav-btn" id="nav-tel" onclick="showPage('tel')"><span class="dot" style="background:#3b82f6"></span> Telecel</button>
+      <button class="btn-deposit" onclick="showPage('deposit')">💰 Deposit</button>
+    </div>
+  </nav>
+</header>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="home-hero-inner">
+      <div class="hero-badge">🇬🇭 Ghana's Cheapest Data</div>
+      <h1>Buy Data Bundles<br>for <span>Less Money</span></h1>
+      <p>Instant delivery to your phone. No stress, no wait. MTN, Telecel & AirtelTigo bundles from just ₵3.50.</p>
+      <div class="hero-cta">
+        <button class="cta-btn cta-primary" onclick="showPage('mtn')">Browse MTN Bundles</button>
+        <button class="cta-btn cta-secondary" onclick="showPage('deposit')">💰 Deposit Funds</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-stats">
+    <div class="stat-box"><div class="stat-num">5,000+</div><div class="stat-lbl">Happy Customers</div></div>
+    <div class="stat-box"><div class="stat-num">2 min</div><div class="stat-lbl">Avg Delivery</div></div>
+    <div class="stat-box"><div class="stat-num">24/7</div><div class="stat-lbl">Always Online</div></div>
+    <div class="stat-box"><div class="stat-num">₵3.50</div><div class="stat-lbl">Starts From</div></div>
+  </div>
+
+  <div class="home-networks">
+    <div class="section-title">Choose Your Network</div>
+    <div class="net-cards">
+      <div class="net-card mtn-bg" onclick="showPage('mtn')">
+        <div class="net-logo mtn-l">MTN</div>
+        <div class="net-info"><h3>MTN Bundles</h3><p>1GB – 50GB · From ₵4.20</p></div>
+        <div class="net-arrow">→</div>
+      </div>
+      <div class="net-card at-bg" onclick="showPage('at')">
+        <div class="net-logo at-l">AT</div>
+        <div class="net-info"><h3>AirtelTigo Bundles</h3><p>1GB – 50GB · From ₵3.50</p></div>
+        <div class="net-arrow">→</div>
+      </div>
+      <div class="net-card tel-bg" onclick="showPage('tel')">
+        <div class="net-logo tel-l">TCL</div>
+        <div class="net-info"><h3>Telecel Bundles</h3><p>1GB – 50GB · From ₵4.00</p></div>
+        <div class="net-arrow">→</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="home-features">
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-icon">⚡</div><h4>Instant Delivery</h4><p>Data delivered to your phone in under 2 minutes after payment.</p></div>
+      <div class="feat"><div class="feat-icon">💰</div><h4>Lowest Prices</h4><p>We offer the cheapest data bundles in Ghana. Always.</p></div>
+      <div class="feat"><div class="feat-icon">🔒</div><h4>Secure Payment</h4><p>Pay via MTN MoMo, Telecel Cash or AirtelTigo Money safely.</p></div>
+      <div class="feat"><div class="feat-icon">🔄</div><h4>Auto Refund</h4><p>Failed orders are automatically refunded to your wallet.</p></div>
+    </div>
+  </div>
+
+  <footer><p><strong>DataMart GH</strong> — Affordable data for all Ghanaians 🇬🇭 · © 2026 All rights reserved.</p></footer>
+</div>
+
+<!-- ════════════ MTN PAGE ════════════ -->
+<div class="page" id="page-mtn">
+  <div class="bundle-page-header">
+    <div class="bph-inner">
+      <div class="bph-band mtn-bg">
+        <div class="bph-logo mtn-l">MTN</div>
+        <div class="bph-text"><h2>MTN Data Bundles</h2><p>Non-Expiry · Auto Delivery</p></div>
+        <div class="bph-tags"><span class="tag">✦ No Expiry</span><span class="tag">✅ In Stock</span><span class="tag">⚡ Instant</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="notice amber"><div class="n-title">⏳ Orders processing normally. Estimated: 1–3 minutes.</div><div class="n-body">All bundles are auto-delivered to your number. Failed orders are refunded to your wallet.</div><div class="n-meta">Last delivered: Today, 10:40 AM</div></div>
+    <div class="notice green"><div class="n-body">🟢 Portal processing steadily. Estimated delivery: 1–2 minutes.</div><div class="n-meta"><span class="g">Last delivered: Tracking #61941 — placed 10:38 AM, delivered 10:40 AM</span></div></div>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card mtn-c" onclick="buy('1GB','MTN','mtn',4.20)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">1GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵4.20</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('2GB','MTN','mtn',8.80)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">2GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵8.80</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('3GB','MTN','mtn',12.80)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">3GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵12.80</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('4GB','MTN','mtn',17.80)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">4GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵17.80</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('5GB','MTN','mtn',22.30)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">5GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵22.30</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('6GB','MTN','mtn',25.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">6GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵25.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('8GB','MTN','mtn',33.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">8GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵33.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('10GB','MTN','mtn',41.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">10GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵41.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('15GB','MTN','mtn',59.50)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">15GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵59.50</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('20GB','MTN','mtn',79.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">20GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵79.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('25GB','MTN','mtn',99.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">25GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵99.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('30GB','MTN','mtn',121.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">30GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵121.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('40GB','MTN','mtn',158.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">40GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵158.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card mtn-c" onclick="buy('50GB','MTN','mtn',200.00)"><div class="c-top"><div class="net-badge mtn-b">MTN</div><button class="exp-btn">▼</button></div><div class="c-size">50GB</div><div class="c-lbl">MTN Bundle</div><div class="c-bot"><div class="c-price">₵200.00</div><span class="c-validity">No Expiry</span></div></div>
+    </div>
+  </div>
+  <footer><p><strong>DataMart GH</strong> — Affordable data for all Ghanaians 🇬🇭 · © 2026</p></footer>
+</div>
+
+<!-- ════════════ AIRTELTIGO PAGE ════════════ -->
+<div class="page" id="page-at">
+  <div class="bundle-page-header">
+    <div class="bph-inner">
+      <div class="bph-band at-bg">
+        <div class="bph-logo at-l">AT</div>
+        <div class="bph-text"><h2>AirtelTigo Data Bundles</h2><p>Non-Expiry · Auto Delivery</p></div>
+        <div class="bph-tags"><span class="tag">✦ No Expiry</span><span class="tag">✅ In Stock</span><span class="tag">⚡ Instant</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="notice amber"><div class="n-title">⏳ Orders processing normally. Estimated: 1–3 minutes.</div><div class="n-body">All bundles are auto-delivered to your number. Failed orders are refunded to your wallet.</div><div class="n-meta">Last delivered: Today, 10:35 AM</div></div>
+    <div class="notice green"><div class="n-body">🟢 Portal processing steadily. Estimated delivery: 1–2 minutes.</div><div class="n-meta"><span class="g">Last delivered: Tracking #61938 — placed 10:33 AM, delivered 10:35 AM</span></div></div>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card at-c" onclick="buy('1GB','AirtelTigo','at',3.50)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">1GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵3.50</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('2GB','AirtelTigo','at',7.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">2GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵7.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('3GB','AirtelTigo','at',10.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">3GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵10.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('4GB','AirtelTigo','at',14.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">4GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵14.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('5GB','AirtelTigo','at',16.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">5GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵16.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('6GB','AirtelTigo','at',19.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">6GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵19.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('8GB','AirtelTigo','at',25.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">8GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵25.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('10GB','AirtelTigo','at',30.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">10GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵30.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('15GB','AirtelTigo','at',44.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">15GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵44.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('20GB','AirtelTigo','at',55.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">20GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵55.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('25GB','AirtelTigo','at',68.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">25GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵68.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('30GB','AirtelTigo','at',80.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">30GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵80.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('40GB','AirtelTigo','at',105.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">40GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵105.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card at-c" onclick="buy('50GB','AirtelTigo','at',130.00)"><div class="c-top"><div class="net-badge at-b">AT</div><button class="exp-btn">▼</button></div><div class="c-size">50GB</div><div class="c-lbl">AT Bundle</div><div class="c-bot"><div class="c-price">₵130.00</div><span class="c-validity">No Expiry</span></div></div>
+    </div>
+  </div>
+  <footer><p><strong>DataMart GH</strong> — Affordable data for all Ghanaians 🇬🇭 · © 2026</p></footer>
+</div>
+
+<!-- ════════════ TELECEL PAGE ════════════ -->
+<div class="page" id="page-tel">
+  <div class="bundle-page-header">
+    <div class="bph-inner">
+      <div class="bph-band tel-bg">
+        <div class="bph-logo tel-l">TCL</div>
+        <div class="bph-text"><h2>Telecel Data Bundles</h2><p>Non-Expiry · Auto Delivery</p></div>
+        <div class="bph-tags"><span class="tag">✦ No Expiry</span><span class="tag">✅ In Stock</span><span class="tag">⚡ Instant</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="status-bar">
+    <div class="notice amber"><div class="n-title">⏳ Orders processing normally. Estimated: 1–3 minutes.</div><div class="n-body">All bundles are auto-delivered to your number. Failed orders are refunded to your wallet.</div><div class="n-meta">Last delivered: Today, 10:42 AM</div></div>
+    <div class="notice green"><div class="n-body">🟢 Portal processing steadily. Estimated delivery: 1–2 minutes.</div><div class="n-meta"><span class="g">Last delivered: Tracking #61943 — placed 10:40 AM, delivered 10:42 AM</span></div></div>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+      <div class="card tel-c" onclick="buy('1GB','Telecel','tel',4.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">1GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵4.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('2GB','Telecel','tel',8.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">2GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵8.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('3GB','Telecel','tel',11.50)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">3GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵11.50</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('4GB','Telecel','tel',15.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">4GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵15.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('5GB','Telecel','tel',18.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">5GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵18.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('6GB','Telecel','tel',22.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">6GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵22.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('8GB','Telecel','tel',28.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">8GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵28.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('10GB','Telecel','tel',35.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">10GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵35.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('15GB','Telecel','tel',50.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">15GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵50.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('20GB','Telecel','tel',65.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">20GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵65.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('25GB','Telecel','tel',80.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">25GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵80.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('30GB','Telecel','tel',95.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">30GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵95.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('40GB','Telecel','tel',120.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">40GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵120.00</div><span class="c-validity">No Expiry</span></div></div>
+      <div class="card tel-c" onclick="buy('50GB','Telecel','tel',150.00)"><div class="c-top"><div class="net-badge tel-b">TCL</div><button class="exp-btn">▼</button></div><div class="c-size">50GB</div><div class="c-lbl">Telecel Bundle</div><div class="c-bot"><div class="c-price">₵150.00</div><span class="c-validity">No Expiry</span></div></div>
+    </div>
+  </div>
+  <footer><p><strong>DataMart GH</strong> — Affordable data for all Ghanaians 🇬🇭 · © 2026</p></footer>
+</div>
+
+<!-- ════════════ DEPOSIT PAGE ════════════ -->
+<div class="page" id="page-deposit">
+  <div class="deposit-wrap">
+    <div class="deposit-header">
+      <h2>💰 Deposit Funds</h2>
+      <p>Add money to your DataMart wallet. Use your balance to buy bundles instantly.</p>
+    </div>
+
+    <div class="dep-grid">
+      <!-- WALLET BALANCE -->
+      <div class="wallet-card">
+        <div class="wallet-lbl">Wallet Balance</div>
+        <div class="wallet-bal" id="wallet-bal">₵0.00</div>
+        <div class="wallet-sub">Available to spend on bundles</div>
+      </div>
+
+      <!-- DEPOSIT FORM -->
+      <div class="dep-card">
+        <h3>📲 Mobile Money Deposit</h3>
+        <p>Send money via MTN MoMo, Telecel Cash, or AirtelTigo Money.</p>
+
+        <div class="field">
+          <label>Your Phone Number (MoMo)</label>
+          <input type="tel" id="dep-phone" placeholder="e.g. 0244000000" maxlength="10">
+        </div>
+
+        <div class="field">
+          <label>Payment Method</label>
+          <select id="dep-method">
+            <option value="">Select method</option>
+            <option>MTN Mobile Money</option>
+            <option>Telecel Cash</option>
+            <option>AirtelTigo Money</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Quick Amount (₵)</label>
+          <div class="amt-grid">
+            <div class="amt-btn" onclick="setAmt(10,this)">₵10</div>
+            <div class="amt-btn" onclick="setAmt(20,this)">₵20</div>
+            <div class="amt-btn" onclick="setAmt(50,this)">₵50</div>
+            <div class="amt-btn" onclick="setAmt(100,this)">₵100</div>
+            <div class="amt-btn" onclick="setAmt(200,this)">₵200</div>
+            <div class="amt-btn" onclick="setAmt(500,this)">₵500</div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Or Enter Custom Amount (₵)</label>
+          <input type="number" id="dep-amount" placeholder="e.g. 35" min="1">
+        </div>
+
+        <button class="dep-btn" onclick="submitDeposit()">Deposit Now</button>
+      </div>
+
+      <!-- HOW IT WORKS -->
+      <div class="dep-card">
+        <h3>ℹ️ How Deposits Work</h3>
+        <p>Follow these steps to add funds to your wallet.</p>
+        <div class="dep-info-box">
+          <h4>Steps:</h4>
+          <div class="dep-step"><div class="dep-step-num">1</div><p>Enter your MoMo number and select your network.</p></div>
+          <div class="dep-step"><div class="dep-step-num">2</div><p>Pick or enter the amount you want to deposit.</p></div>
+          <div class="dep-step"><div class="dep-step-num">3</div><p>Click "Deposit Now" — you'll get a MoMo prompt on your phone.</p></div>
+          <div class="dep-step"><div class="dep-step-num">4</div><p>Approve the payment. Your wallet is topped up instantly.</p></div>
+          <div class="dep-step"><div class="dep-step-num">5</div><p>Use your balance to buy data bundles at any time.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer><p><strong>DataMart GH</strong> — Affordable data for all Ghanaians 🇬🇭 · © 2026</p></footer>
+</div>
+
+<!-- ════════════ BUY MODAL ════════════ -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <button class="close-btn" onclick="closeModal()">✕</button>
+    <div class="m-head">
+      <div class="m-icon" id="m-icon">MTN</div>
+      <div class="m-info"><h3 id="m-title">Buy Bundle</h3><p>Non-Expiry · Auto Delivery</p></div>
+    </div>
+    <div class="field">
+      <label>Phone Number to receive data</label>
+      <input type="tel" id="phone" placeholder="e.g. 0244000000" maxlength="10">
+    </div>
+    <div class="field">
+      <label>Payment Method</label>
+      <select id="payment">
+        <option value="">Select payment method</option>
+        <option>MTN Mobile Money</option>
+        <option>Telecel Cash</option>
+        <option>AirtelTigo Money</option>
+        <option>Wallet Balance</option>
+      </select>
+    </div>
+    <div class="summary">
+      <div class="s-row"><span>Bundle</span><span id="s-bundle">—</span></div>
+      <div class="s-row"><span>Validity</span><span>No Expiry</span></div>
+      <div class="s-row"><span>Delivery</span><span>Instant (1–2 min)</span></div>
+      <div class="s-row tot"><span>Total</span><span id="s-price">—</span></div>
+    </div>
+    <button class="btn-pay" id="paybtn" onclick="submitOrder()">Proceed to Payment</button>
+    <p class="m-note">🔒 Secure · Auto-delivered · Refunded if failed</p>
+  </div>
+</div>
+
+<script>
+  let cur = {};
+  let walletBal = 0;
+  let depAmt = 0;
+
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const navEl = document.getElementById('nav-' + name);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo(0, 0);
+  }
+
+  function buy(size, network, type, price) {
+    cur = { size, network, type, price };
+    document.getElementById('m-title').textContent = 'Buy ' + size + ' ' + network;
+    document.getElementById('s-bundle').textContent = size + ' ' + network;
+    document.getElementById('s-price').textContent = '₵' + price.toFixed(2);
+    const icon = document.getElementById('m-icon');
+    const labels = { mtn: 'MTN', tel: 'TCL', at: 'AT' };
+    icon.textContent = labels[type];
+    icon.className = 'm-icon' + (type === 'tel' ? ' b' : type === 'at' ? ' r' : '');
+    const btn = document.getElementById('paybtn');
+    btn.style.background = type === 'tel' ? '#3b82f6' : type === 'at' ? '#ef4444' : '#f59e0b';
+    btn.style.color = type === 'mtn' ? '#000' : '#fff';
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal').classList.remove('open');
+    document.getElementById('phone').value = '';
+    document.getElementById('payment').value = '';
+  }
+
+  document.getElementById('modal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  function submitOrder() {
+    const phone = document.getElementById('phone').value.trim();
+    const method = document.getElementById('payment').value;
+    if (!phone || phone.length < 9) { alert('Please enter a valid phone number.'); return; }
+    if (!method) { alert('Please select a payment method.'); return; }
+    if (method === 'Wallet Balance') {
+      if (walletBal < cur.price) { alert('Insufficient wallet balance. Please deposit funds first.'); return; }
+      walletBal -= cur.price;
+      updateWallet();
+    }
+    alert('✅ Order Placed!\n\nBundle: ' + cur.size + ' ' + cur.network + '\nPhone: ' + phone + '\nAmount: ₵' + cur.price.toFixed(2) + '\nPayment: ' + method + '\n\nYour data will be delivered in 1–2 minutes!');
+    closeModal();
+  }
+
+  function setAmt(val, el) {
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('picked'));
+    el.classList.add('picked');
+    document.getElementById('dep-amount').value = val;
+    depAmt = val;
+  }
+
+  function updateWallet() {
+    document.getElementById('wallet-bal').textContent = '₵' + walletBal.toFixed(2);
+  }
+
+  function submitDeposit() {
+    const phone = document.getElementById('dep-phone').value.trim();
+    const method = document.getElementById('dep-method').value;
+    const amtInput = parseFloat(document.getElementById('dep-amount').value);
+    if (!phone || phone.length < 9) { alert('Please enter a valid phone number.'); return; }
+    if (!method) { alert('Please select a payment method.'); return; }
+    if (!amtInput || amtInput < 1) { alert('Please enter a valid amount (min ₵1).'); return; }
+    walletBal += amtInput;
+    updateWallet();
+    alert('✅ Deposit Successful!\n\nAmount: ₵' + amtInput.toFixed(2) + '\nMethod: ' + method + '\nPhone: ' + phone + '\n\nYour wallet has been topped up! New balance: ₵' + walletBal.toFixed(2));
+    document.getElementById('dep-phone').value = '';
+    document.getElementById('dep-method').value = '';
+    document.getElementById('dep-amount').value = '';
+    document.querySelectorAll('.amt-btn').forEach(b => b.classList.remove('picked'));
+  }
+</script>
+</body>
+</html>
